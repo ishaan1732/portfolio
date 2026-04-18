@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishaan Sachdeva — Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-card: #ffffff;
+      --bg-secondary: #f0f0ee;
+      --text-primary: #0f0f0e;
+      --text-secondary: #4a4a46;
+      --text-tertiary: #96968f;
+      --border: rgba(0,0,0,0.08);
+      --border-md: rgba(0,0,0,0.13);
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.09), 0 2px 4px rgba(0,0,0,0.04);
+      --shadow-hover: 0 10px 30px rgba(0,0,0,0.13), 0 3px 8px rgba(0,0,0,0.06);
+      --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px;
+
+      --blue: #2563eb; --blue-light: #dbeafe; --blue-border: rgba(37,99,235,0.25);
+      --purple: #7c3aed; --purple-light: #ede9fe; --purple-border: rgba(124,58,237,0.25);
+      --teal: #0d9488; --teal-light: #ccfbf1; --teal-border: rgba(13,148,136,0.25);
+      --amber: #d97706; --amber-light: #fef3c7; --amber-border: rgba(217,119,6,0.25);
+      --rose: #e11d48; --rose-light: #ffe4e6; --rose-border: rgba(225,29,72,0.25);
+      --green: #16a34a; --green-light: #dcfce7; --green-border: rgba(22,163,74,0.25);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-card: rgba(255,255,255,0.06);
+        --bg-secondary: rgba(255,255,255,0.08);
+        --text-primary: #edede8;
+        --text-secondary: #a8a8a2;
+        --text-tertiary: #62625c;
+        --border: rgba(255,255,255,0.08);
+        --border-md: rgba(255,255,255,0.13);
+        --shadow-sm: 0 1px 4px rgba(0,0,0,0.4);
+        --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+        --shadow-hover: 0 10px 30px rgba(0,0,0,0.5);
+        --blue-light: rgba(37,99,235,0.18); --blue-border: rgba(37,99,235,0.35);
+        --purple-light: rgba(124,58,237,0.18); --purple-border: rgba(124,58,237,0.35);
+        --teal-light: rgba(13,148,136,0.18); --teal-border: rgba(13,148,136,0.35);
+        --amber-light: rgba(217,119,6,0.18); --amber-border: rgba(217,119,6,0.35);
+        --rose-light: rgba(225,29,72,0.18); --rose-border: rgba(225,29,72,0.35);
+        --green-light: rgba(22,163,74,0.18); --green-border: rgba(22,163,74,0.35);
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* ── FULL PAGE GRADIENT ── */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+
+      /* Multi-stop gradient that flows top to bottom — never fades to white */
+      background:
+        linear-gradient(
+          170deg,
+          #eef2ff 0%,      /* soft indigo top */
+          #f5f0ff 18%,     /* lavender */
+          #fdf4ff 34%,     /* pale violet */
+          #ecfdf5 52%,     /* mint */
+          #eff6ff 68%,     /* sky blue */
+          #fdf2f8 84%,     /* petal pink */
+          #eef2ff 100%     /* back to indigo — no white */
+        );
+      background-attachment: fixed;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background:
+          linear-gradient(
+            170deg,
+            #0f0c2a 0%,
+            #130d2e 15%,
+            #0c1a2e 30%,
+            #0a1f1a 48%,
+            #0d1428 64%,
+            #1a0d22 80%,
+            #0f0c2a 100%
+          );
+        background-attachment: fixed;
+      }
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── NAV ── */
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 2rem; height: 56px;
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 0.5px solid var(--border);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: rgba(238,242,255,0.75);
+      transition: box-shadow var(--transition);
+    }
+    @media (prefers-color-scheme: dark) { .nav { background: rgba(15,12,42,0.82); } }
+    .nav.scrolled { box-shadow: var(--shadow-md); }
+    .nav-name {
+      font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .nav-links { display: flex; gap: 3px; }
+    .nav-links a {
+      font-size: 13px; color: var(--text-secondary);
+      padding: 5px 12px; border-radius: var(--radius-sm);
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text-primary); background: rgba(0,0,0,0.05); text-decoration: none; }
+    @media (prefers-color-scheme: dark) { .nav-links a:hover { background: rgba(255,255,255,0.08); } }
+    .nav-links a.active { color: var(--blue); background: var(--blue-light); font-weight: 500; }
+
+    /* ── PAGE ── */
+    .page { max-width: 740px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ── HERO ── */
+    .hero { padding: 4.5rem 0 3rem; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; font-weight: 500;
+      padding: 4px 13px; border-radius: 20px;
+      background: var(--green-light); color: var(--green);
+      border: 0.5px solid var(--green-border);
+      margin-bottom: 1.25rem;
+      animation: fadeDown 0.5s ease both;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green); flex-shrink: 0;
+      animation: pulse 2.2s ease infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
+
+    .hero h1 {
+      font-size: 36px; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 0.4rem;
+      background: linear-gradient(135deg, var(--text-primary) 30%, var(--blue) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: fadeDown 0.5s 0.07s ease both;
+    }
+    .hero-sub { font-size: 15px; color: var(--text-secondary); margin-bottom: 1.5rem; animation: fadeDown 0.5s 0.14s ease both; }
+    .hero-bio { font-size: 15px; line-height: 1.8; color: var(--text-secondary); margin-bottom: 1.75rem; max-width: 620px; animation: fadeDown 0.5s 0.21s ease both; }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 8px; animation: fadeDown 0.5s 0.28s ease both; }
+
+    .contact-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 13px; color: var(--text-secondary);
+      background: rgba(255,255,255,0.72); padding: 5px 13px;
+      border-radius: 20px; border: 0.5px solid var(--border-md);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(8px);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    @media (prefers-color-scheme: dark) { .contact-chip { background: rgba(255,255,255,0.07); } }
+    .contact-chip:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--blue); }
+    .contact-chip a { color: var(--text-secondary); }
+    .contact-chip a:hover { color: var(--blue); text-decoration: none; }
+
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── DIVIDER ── */
+    .divider { border: none; border-top: 0.5px solid var(--border); margin: 0; }
+
+    /* ── SECTION ── */
+    .section { padding: 2.75rem 0 0; }
+    .section-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.11em;
+      color: var(--text-tertiary); margin-bottom: 1.25rem; padding-bottom: 0.6rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    /* ── LOOKING CARD ── */
+    .looking-card {
+      background: linear-gradient(135deg, rgba(219,234,254,0.85) 0%, rgba(237,233,254,0.85) 100%);
+      border: 0.5px solid var(--blue-border); border-radius: var(--radius-lg);
+      padding: 1.2rem 1.4rem; margin-bottom: 0.75rem;
+      backdrop-filter: blur(8px);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    @media (prefers-color-scheme: dark) {
+      .looking-card { background: linear-gradient(135deg, rgba(37,99,235,0.18) 0%, rgba(124,58,237,0.18) 100%); }
+    }
+    .looking-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .looking-card p { font-size: 14px; color: var(--blue); line-height: 1.75; }
+
+    /* ── STAT ROW ── */
+    .stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 0.75rem; }
+    .stat-card {
+      border-radius: var(--radius-md); padding: 0.9rem 1rem;
+      display: flex; flex-direction: column; gap: 3px;
+      backdrop-filter: blur(8px);
+      transition: transform var(--transition);
+    }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-card.blue   { background: rgba(219,234,254,0.8);  border: 0.5px solid var(--blue-border); }
+    .stat-card.purple { background: rgba(237,233,254,0.8);  border: 0.5px solid var(--purple-border); }
+    .stat-card.teal   { background: rgba(204,251,241,0.8);  border: 0.5px solid var(--teal-border); }
+    @media (prefers-color-scheme: dark) {
+      .stat-card.blue   { background: rgba(37,99,235,0.18); }
+      .stat-card.purple { background: rgba(124,58,237,0.18); }
+      .stat-card.teal   { background: rgba(13,148,136,0.18); }
+    }
+    .stat-num { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .stat-card.blue   .stat-num { color: var(--blue); }
+    .stat-card.purple .stat-num { color: var(--purple); }
+    .stat-card.teal   .stat-num { color: var(--teal); }
+    .stat-label { font-size: 12px; color: var(--text-secondary); }
+
+    /* ── CARDS ── */
+    .card {
+      background: rgba(255,255,255,0.72);
+      border: 0.5px solid var(--border-md); border-radius: var(--radius-lg);
+      padding: 1.15rem 1.3rem; margin-bottom: 0.7rem;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      will-change: transform; position: relative; overflow: hidden;
+    }
+    @media (prefers-color-scheme: dark) { .card { background: rgba(255,255,255,0.05); } }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .card:hover::before { opacity: 1; }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+
+    .card-blue::before   { background: linear-gradient(90deg, var(--blue), var(--purple)); }
+    .card-teal::before   { background: linear-gradient(90deg, var(--teal), var(--blue)); }
+    .card-purple::before { background: linear-gradient(90deg, var(--purple), var(--rose)); }
+    .card-amber::before  { background: linear-gradient(90deg, var(--amber), #f59e0b); }
+    .card-green::before  { background: linear-gradient(90deg, var(--green), var(--teal)); }
+    .card-rose::before   { background: linear-gradient(90deg, var(--rose), var(--purple)); }
+
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .card-header-left { display: flex; align-items: flex-start; }
+    .card-left { flex: 1; min-width: 0; }
+    .card-title { font-size: 14px; font-weight: 600; }
+    .card-meta { font-size: 12px; color: var(--text-tertiary); white-space: nowrap; flex-shrink: 0; padding-top: 2px; }
+    .card-sub { font-size: 13px; color: var(--text-secondary); margin: 3px 0 9px; }
+    .card-body { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+
+    .org-badge {
+      width: 36px; height: 36px; border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 700; flex-shrink: 0; margin-right: 10px;
+    }
+    .badge-blue   { background: var(--blue-light);   color: var(--blue); }
+    .badge-teal   { background: var(--teal-light);   color: var(--teal); }
+    .badge-amber  { background: var(--amber-light);  color: var(--amber); }
+    .badge-purple { background: var(--purple-light); color: var(--purple); }
+    .badge-green  { background: var(--green-light);  color: var(--green); }
+    .badge-rose   { background: var(--rose-light);   color: var(--rose); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 11px; }
+    .tag {
+      font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 5px;
+      background: rgba(0,0,0,0.05); color: var(--text-tertiary); border: 0.5px solid var(--border);
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    @media (prefers-color-scheme: dark) { .tag { background: rgba(255,255,255,0.07); } }
+
+    .card-blue:hover   .tag { background: var(--blue-light);   color: var(--blue);   border-color: var(--blue-border); }
+    .card-teal:hover   .tag { background: var(--teal-light);   color: var(--teal);   border-color: var(--teal-border); }
+    .card-purple:hover .tag { background: var(--purple-light); color: var(--purple); border-color: var(--purple-border); }
+    .card-amber:hover  .tag { background: var(--amber-light);  color: var(--amber);  border-color: var(--amber-border); }
+    .card-green:hover  .tag { background: var(--green-light);  color: var(--green);  border-color: var(--green-border); }
+    .card-rose:hover   .tag { background: var(--rose-light);   color: var(--rose);   border-color: var(--rose-border); }
+
+    /* ── FOOTER ── */
+    .footer {
+      padding: 2.5rem 0 2rem; text-align: center;
+      font-size: 13px; color: var(--text-tertiary);
+      margin-top: 2.5rem; border-top: 0.5px solid var(--border);
+    }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.48s ease, transform 0.48s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 540px) {
+      .nav { padding: 0 1rem; }
+      .nav-links a { padding: 5px 8px; font-size: 12px; }
+      .page { padding: 0 1rem; }
+      .hero { padding: 2.5rem 0 2rem; }
+      .hero h1 { font-size: 28px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="navbar">
+    <span class="nav-name">Ishaan Sachdeva</span>
+    <div class="nav-links">
+      <a href="#hero"       data-section="hero">Home</a>
+      <a href="#about"      data-section="about">About</a>
+      <a href="#experience" data-section="experience">Experience</a>
+      <a href="#projects"   data-section="projects">Projects</a>
+      <a href="#education"  data-section="education">Education</a>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <section class="hero" id="hero">
+      <div class="hero-badge"><span class="pulse-dot"></span>Open to Summer 2026 Internships</div>
+      <h1>Ishaan Sachdeva</h1>
+      <p class="hero-sub">AI/ML Engineer &nbsp;·&nbsp; Jersey City, NJ</p>
+      <p class="hero-bio">Software Engineer with 2+ years at Amazon and Micron, now pursuing an MS in Management of Technology at NYU Tandon. Pivoting into applied AI and ML engineering — building LLM-integrated systems, RAG pipelines, and agentic workflows that solve real-world problems. Looking for a summer 2026 AI Engineer internship where I can contribute from day one.</p>
+      <div class="contact-row">
+        <span class="contact-chip">📍 Jersey City, NJ</span>
+        <span class="contact-chip"><a href="mailto:ishaan.sachdeva0110@gmail.com">ishaan.sachdeva0110@gmail.com</a></span>
+        <span class="contact-chip"><a href="tel:+15513287284">+1 551-328-7284</a></span>
+        <span class="contact-chip"><a href="https://www.linkedin.com/in/ishaansachdeva28" target="_blank">LinkedIn ↗</a></span>
+        <span class="contact-chip"><a href="https://drive.google.com/file/d/1zALXxZJkDgnYkaONv_u65zKx1Qhv6y2G/view?usp=drive_link" download="Ishaan_Sachdeva_Resume.pdf" target="_blank">Resume ↗</a></span>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section class="section" id="about">
+      <p class="section-title">What I am looking for</p>
+      <div class="looking-card reveal">
+        <p>Actively seeking Summer 2026 AI Engineer internship roles. I bring a production engineering background combined with hands-on graduate research in LLMs, RAG pipelines, and agentic workflows. Based in Jersey City, NJ and open to hybrid or on-site roles in the NYC metro area, as well as remote opportunities nationwide.</p>
+      </div>
+      <div class="stat-row reveal">
+        <div class="stat-card blue"><span class="stat-num">2+</span><span class="stat-label">Years industry experience</span></div>
+        <div class="stat-card purple"><span class="stat-num">3</span><span class="stat-label">Companies across 3 countries</span></div>
+        <div class="stat-card teal"><span class="stat-num">73%</span><span class="stat-label">ML model accuracy achieved</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <p class="section-title">Professional Experience</p>
+
+      <div class="card card-blue reveal">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="org-badge badge-blue">M</div>
+            <div class="card-left">
+              <div class="card-title">Micron Technology</div>
+              <div class="card-sub">Software Developer &amp; Senior Software Developer · Bangalore, India</div>
+            </div>
+          </div>
+          <div class="card-meta">Jul 2023 – Jul 2025</div>
+        </div>
+        <p class="card-body">Wrote performance-critical C/C++ production code for enterprise SSD controllers at the hardware-software boundary. Architected test infrastructure supporting 40+ concurrent test setups, mentored new hires cutting onboarding time by 75%, and was promoted to Senior Software Developer within 24 months.</p>
+        <div class="tags"><span class="tag">C/C++</span><span class="tag">CI/CD</span><span class="tag">Embedded Systems</span><span class="tag">Mentorship</span></div>
+      </div>
+
+      <div class="card card-amber reveal">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="org-badge badge-amber">A</div>
+            <div class="card-left">
+              <div class="card-title">Amazon</div>
+              <div class="card-sub">Software Development Engineer Intern · Gurgaon, India</div>
+            </div>
+          </div>
+          <div class="card-meta">Jan 2023 – Jun 2023</div>
+        </div>
+        <p class="card-body">Built React and Node.js dashboards for real-time monitoring of smart fulfillment-center devices, deployed across 100+ fulfillment centers globally. Owned the full production release cycle with phased deployment in an Agile cross-functional team using AWS Lambda and S3.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">AWS</span><span class="tag">Agile</span></div>
+      </div>
+
+      <div class="card card-purple reveal">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="org-badge badge-purple">N</div>
+            <div class="card-left">
+              <div class="card-title">NYU Tandon — Course Assistant</div>
+              <div class="card-sub">Business Economics &amp; Finance</div>
+            </div>
+          </div>
+          <div class="card-meta">Jan 2026 – Present</div>
+        </div>
+        <p class="card-body">Supporting instruction for 50+ students, translating economic and financial concepts into clear explanations and delivering written feedback on assignments and exams.</p>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <p class="section-title">Projects</p>
+
+      <div class="card card-teal reveal">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="org-badge badge-teal">📈</div>
+            <div class="card-left">
+              <div class="card-title">LLM-Driven Financial Forecasting System</div>
+              <div class="card-sub">NYU Graduate Research · Under Prof. Kimberly Villalobos Carballo</div>
+            </div>
+          </div>
+          <div class="card-meta">2025 – 2026</div>
+        </div>
+        <p class="card-body">Prototyped an AI-powered forecasting system combining BERT-based NLP sentiment analysis on financial news with S&amp;P 500 price data, achieving 73% accuracy on 5-day price direction prediction. Currently extending with RAG pipelines using LangChain and multi-step agentic workflows with prompt engineering.</p>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">BERT</span><span class="tag">XGBoost</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Agentic Workflows</span></div>
+      </div>
+
+      <div class="card card-green reveal">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="org-badge badge-green">💧</div>
+            <div class="card-left">
+              <div class="card-title">Hydrate Yourself</div>
+              <div class="card-sub">Independent · Consumer Mobile App</div>
+            </div>
+          </div>
+          <div class="card-meta">2021 – 2022</div>
+        </div>
+        <p class="card-body">Designed, built and shipped a climate-based hydration recommendation app end-to-end in Flutter. Published on the Google Play Store, reached 4,000+ downloads and a 4.48 rating within 9 months through organic adoption. Owned the full product lifecycle from problem definition and UI design to deployment and analytics.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Mobile</span><span class="tag">Google Play</span><span class="tag">Product Lifecycle</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <p class="section-title">Education</p>
+
+      <div class="card card-purple reveal">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="org-badge badge-purple">N</div>
+            <div class="card-left">
+              <div class="card-title">NYU Tandon School of Engineering</div>
+              <div class="card-sub">MS in Management of Technology (AI/ML and Software Engineering concentration) · GPA 3.67</div>
+            </div>
+          </div>
+          <div class="card-meta">Sep 2025 – May 2027</div>
+        </div>
+        <p class="card-body">Coursework: Machine Learning in Business, Management of Information Systems, Economics &amp; Strategy, Global Innovation.</p>
+      </div>
+
+      <div class="card card-rose reveal">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="org-badge badge-rose">I</div>
+            <div class="card-left">
+              <div class="card-title">IIIT Bangalore</div>
+              <div class="card-sub">Integrated B.Tech &amp; M.Tech, Electronics and Communication Engineering · GPA 3.42</div>
+            </div>
+          </div>
+          <div class="card-meta">Graduated Jul 2023</div>
+        </div>
+        <p class="card-body">Coursework: Data Structures, Algorithms, Machine Learning, OOP, Digital Systems, IoT, Cybersecurity. Participated in the Mitacs Research Program — fully funded 12-week international research internship at ETS Montreal, Summer 2022.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Ishaan Sachdeva &nbsp;·&nbsp; Jersey City, NJ &nbsp;·&nbsp; 2026
+    </footer>
+
+  </div>
+
+  <script>
+    const navbar   = document.getElementById('navbar');
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 8);
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.section === current));
+    }, { passive: true });
+
+    navLinks.forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.getElementById(a.dataset.section);
+        if (t) window.scrollTo({ top: t.offsetTop - 64, behavior: 'smooth' });
+      });
+    });
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.055}s`;
+      obs.observe(el);
+    });
+  </script>
+
+</body>
+</html>
